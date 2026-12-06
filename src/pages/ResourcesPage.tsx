@@ -1,25 +1,93 @@
 import { AnimateOnScroll } from "@/hooks/useScrollAnimation";
-import { subsidiaries } from "@/data/hub-data";
-import { ArrowRight, Building2, FileText, Shield, Users } from "lucide-react";
+import {
+  Activity,
+  Ambulance,
+  ArrowRight,
+  Baby,
+  Droplet,
+  Droplets,
+  FlaskConical,
+  Headset,
+  HeartPulse,
+  House,
+  Layers,
+  type LucideIcon,
+  MonitorSmartphone,
+  Network,
+  PersonStanding,
+  Pill,
+  Ribbon,
+  ScanLine,
+  Scissors,
+  ShieldCheck,
+  Smile,
+  Stethoscope,
+  UsersRound,
+  Wallet,
+} from "lucide-react";
 import { Seo } from "@/components/Seo";
 
-const sopFolderUrl = "https://iwosan.sharepoint.com/sites/IWOSAN-HEALTHCARE-SYSTEMS/SitePages/CollabHome.aspx";
+const libraryUrl = "https://iwosan.sharepoint.com/sites/IWOSAN-HEALTHCARE-SYSTEMS/SitePages/CollabHome.aspx";
 
-const sopFocusAreas = [
+const pillars = [
   {
-    title: "Clinical & Operational Standards",
-    description: "Aligned procedures for day-to-day care delivery, service quality, documentation, and operational handoffs across the network.",
-    icon: Shield,
+    title: "Consistent Care, Everywhere",
+    description:
+      "Group-wide protocols and pathways for each specialty vertical and allied health service. Patients receive the same quality and safety standards in every Iwosan facility.",
+    icon: HeartPulse,
   },
   {
-    title: "People & Department Workflows",
-    description: "Clear process references for teams, departments, and support functions so work is consistent, auditable, and easy to follow.",
-    icon: Users,
+    title: "Shared Ways of Working",
+    description:
+      "Process references for the enabling functions (finance, procurement, people, digital and patient experience) so work is consistent, auditable and easy to follow across the Group.",
+    icon: Network,
+  },
+];
+
+type LibraryItem = { name: string; icon: LucideIcon };
+type LibraryGroup = { title: string; description: string; icon: LucideIcon; items: LibraryItem[] };
+
+const libraryGroups: LibraryGroup[] = [
+  {
+    title: "Specialty Verticals",
+    description: "Clinical protocols and care pathways for each specialty.",
+    icon: Stethoscope,
+    items: [
+      { name: "Cardiology (Heart & Vascular)", icon: HeartPulse },
+      { name: "Internal Medicine", icon: Stethoscope },
+      { name: "Surgery", icon: Scissors },
+      { name: "Women & Children", icon: Baby },
+      { name: "Family Medicine", icon: House },
+      { name: "Critical Care", icon: Activity },
+      { name: "Oncology", icon: Ribbon },
+      { name: "Nephrology", icon: Droplets },
+    ],
   },
   {
-    title: "Governance & Compliance",
-    description: "Controlled SOP access for policies, approvals, reviews, and updates that support safe healthcare operations.",
-    icon: FileText,
+    title: "Enabling Functions",
+    description: "Policies and process references for shared support teams.",
+    icon: Layers,
+    items: [
+      { name: "BPO", icon: Headset },
+      { name: "Clinical Quality & Governance", icon: ShieldCheck },
+      { name: "Digital", icon: MonitorSmartphone },
+      { name: "Finance", icon: Wallet },
+      { name: "Patient Experience", icon: Smile },
+      { name: "People & Culture", icon: UsersRound },
+    ],
+  },
+  {
+    title: "Allied Health Services",
+    description: "SOPs for diagnostic, therapeutic and emergency services.",
+    icon: FlaskConical,
+    items: [
+      { name: "Laboratory", icon: FlaskConical },
+      { name: "Radiology", icon: ScanLine },
+      { name: "Pharmacy", icon: Pill },
+      { name: "Blood Bank", icon: Droplet },
+      { name: "Physiotherapy", icon: PersonStanding },
+      { name: "Ambulance & Paramedic Services", icon: Ambulance },
+    ],
   },
 ];
 
@@ -27,109 +95,128 @@ const ResourcesPage = () => {
   return (
     <>
       <Seo
-        title="Resources"
-        description="A single access point for standard operating procedures across the Iwosan network."
+        title="One Iwosan Standards Library"
+        description="One place for every approved SOP, policy, guideline and clinical pathway across Iwosan, organised by specialty and function."
         path="/resources"
       />
+
       {/* Header */}
       <section className="bg-resources-header min-h-[220px] sm:min-h-[240px] flex items-center py-14 sm:py-16 px-6 sm:px-8 lg:px-16 relative overflow-hidden">
         <div className="w-full max-w-6xl mx-auto">
           <AnimateOnScroll>
-            <p className="font-sans uppercase tracking-[0.2em] text-accent text-xs font-medium mb-3">Knowledge Base</p>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
-              Subsidiary SOP Repository
-            </h1>
-            <p className="font-sans text-white/60 max-w-xl">
-              A single access point for standard operating procedures across the Iwosan network, helping every subsidiary work from consistent, approved, and up-to-date process documents.
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">Knowledge Base</h1>
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-accent mb-2">
+              One Iwosan Standards Library
+            </h2>
+            <p className="font-sans text-white/60 max-w-2xl">
+              One place for every approved SOP, policy, guideline and clinical pathway across Iwosan. Documents are
+              organised by specialty and function, to maintain a unified view across teams.
             </p>
+            <a
+              href={libraryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-sans font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              Open the library
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </AnimateOnScroll>
         </div>
       </section>
 
+      {/* Purpose */}
       <section className="px-6 py-14 sm:px-8 lg:px-16">
-        <div className="max-w-5xl mx-auto">
-          <AnimateOnScroll>
-            <div className="mb-10 max-w-3xl">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:items-start">
+          <AnimateOnScroll direction="left">
+            <div>
               <p className="font-sans uppercase tracking-[0.2em] text-accent text-xs font-medium mb-2">Purpose</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                One source for how work gets done
-              </h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">One version of the truth</h2>
               <p className="font-sans text-muted-foreground leading-relaxed">
-                The SOP folder brings together approved procedures for Iwosan Healthcare Systems Limited and its subsidiaries. It is designed to help teams find the right guidance quickly, follow common standards, and maintain reliable service delivery across clinical, administrative, and operational functions.
+                As one integrated network, we deliver care through shared specialties and shared support functions, not
+                separate hospitals working in isolation. This library is the single home for every signed-off policy,
+                procedure, SOP and pathway, so the same standard applies wherever a patient enters the network.
               </p>
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-12 mb-14">
-            {sopFocusAreas.map((area, i) => (
-              <AnimateOnScroll key={area.title} delay={i * 0.15}>
-                <div className="text-center md:text-left">
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10 md:mx-0">
-                    <area.icon className="h-6 w-6 text-accent" />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {pillars.map((pillar, i) => (
+              <AnimateOnScroll key={pillar.title} delay={i * 0.15}>
+                <div className="h-full rounded-lg border border-border/60 bg-muted/30 p-6">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
+                    <pillar.icon className="h-5 w-5 text-accent" />
                   </div>
-                  <h3 className="font-serif text-xl font-semibold text-foreground mb-3">{area.title}</h3>
-                  <p className="font-sans text-sm text-muted-foreground leading-relaxed">{area.description}</p>
+                  <h3 className="font-serif text-lg font-semibold text-foreground mb-2">{pillar.title}</h3>
+                  <p className="font-sans text-sm text-muted-foreground leading-relaxed">{pillar.description}</p>
+                </div>
+              </AnimateOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Browse */}
+      <section className="px-6 pb-16 sm:px-8 lg:px-16">
+        <div className="max-w-6xl mx-auto">
+          <AnimateOnScroll>
+            <div className="mb-8 max-w-2xl">
+              <p className="font-sans uppercase tracking-[0.2em] text-accent text-xs font-medium mb-2">Browse</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+                Browse by Specialty, Function or Service
+              </h2>
+            </div>
+          </AnimateOnScroll>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {libraryGroups.map((group, i) => (
+              <AnimateOnScroll key={group.title} delay={i * 0.12}>
+                <div className="flex h-full flex-col rounded-lg border border-border/60 bg-background">
+                  <div className="flex items-start gap-3 border-b border-border/60 p-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                      <group.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg font-semibold text-foreground">{group.title}</h3>
+                      <p className="font-sans text-xs text-muted-foreground">{group.description}</p>
+                    </div>
+                  </div>
+                  <ul className="flex-1 p-2">
+                    {group.items.map((item) => (
+                      <li key={item.name} className="flex items-center gap-3 px-3 py-2.5">
+                        <item.icon className="h-4 w-4 shrink-0 text-accent" />
+                        <span className="font-sans text-sm text-foreground">{item.name}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </AnimateOnScroll>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <AnimateOnScroll direction="left">
-              <div className="rounded-lg border border-border/60 bg-muted/30 p-6 sm:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                    <Building2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-sans uppercase tracking-[0.2em] text-accent text-[10px] font-medium">Coverage</p>
-                    <h2 className="text-xl font-bold text-foreground">All subsidiaries</h2>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  {subsidiaries.map((subsidiary) => (
-                    <div
-                      key={subsidiary.name}
-                      className="flex items-center gap-4 rounded-lg border border-border/50 bg-background px-4 py-3"
-                    >
-                      <div className={`relative h-12 w-20 shrink-0 overflow-hidden rounded-md ${subsidiary.logoBg ?? "bg-muted"}`}>
-                        <img
-                          src={subsidiary.logo}
-                          alt={`${subsidiary.name} logo`}
-                          className="absolute inset-0 h-full w-full object-contain p-2"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="truncate font-sans text-sm font-semibold text-foreground">{subsidiary.name}</p>
-                        <p className="font-sans text-xs text-muted-foreground">{subsidiary.category}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll direction="right" delay={0.1}>
-              <div className="rounded-lg bg-iwosan-navy p-6 sm:p-8 text-white">
-                <p className="font-sans uppercase tracking-[0.2em] text-accent text-[10px] font-medium mb-3">SharePoint Access</p>
-                <h2 className="text-2xl font-bold mb-4">Open the SOP folder</h2>
-                <p className="font-sans text-sm text-white/65 leading-relaxed mb-6">
-                  Use the SharePoint folder to view SOP documents, review current process guidance, and access subsidiary-specific procedure files when needed.
+          <AnimateOnScroll delay={0.1}>
+            <div className="mt-10 flex flex-col gap-5 rounded-lg bg-iwosan-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="max-w-xl">
+                <p className="font-sans uppercase tracking-[0.2em] text-accent text-[10px] font-medium mb-2">
+                  SharePoint Access
                 </p>
-                <a
-                  href={sopFolderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex w-full items-center justify-between rounded-full bg-accent px-5 py-3 text-sm font-sans font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:w-auto"
-                >
-                  See SOP files
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                <h2 className="text-xl sm:text-2xl font-bold mb-2">Can't find what you need?</h2>
+                <p className="font-sans text-sm text-white/65 leading-relaxed">
+                  Open the full library on SharePoint to search all signed-off documents across every specialty,
+                  function and service.
+                </p>
               </div>
-            </AnimateOnScroll>
-          </div>
+              <a
+                href={libraryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex shrink-0 items-center justify-between gap-2 rounded-full bg-accent px-5 py-3 text-sm font-sans font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+              >
+                Open the library
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </AnimateOnScroll>
         </div>
       </section>
     </>
