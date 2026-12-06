@@ -112,15 +112,6 @@ const ResourcesPage = () => {
               One place for every approved SOP, policy, guideline and clinical pathway across Iwosan. Documents are
               organised by specialty and function, to maintain a unified view across teams.
             </p>
-            <a
-              href={libraryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-sans font-semibold text-accent-foreground transition-opacity hover:opacity-90"
-            >
-              Open the library
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
           </AnimateOnScroll>
         </div>
       </section>

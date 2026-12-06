@@ -2,6 +2,7 @@ import lagoonLogo from "@/assets/logos/lagoon-logo.webp";
 import paelonLogo from "@/assets/logos/paelon-logo.webp";
 import iasoLogo from "@/assets/logos/iaso-logo.webp";
 import euracareLogo from "@/assets/logos/euracare-logo.svg";
+import iwosanWellnessLogo from "@/assets/logos/iwosan-wellness-logo.webp";
 import adebiyiImg from "@/assets/adebiyi.webp";
 import mukoroImg from "@/assets/mukoro.webp";
 import folaAdeolaImg from "@/assets/team/fola-adeola.webp";
@@ -81,6 +82,15 @@ export const subsidiaries = [
     url: "https://www.iasomedipark.com",
     color: "primary",
     logo: iasoLogo,
+    logoBg: "bg-white",
+  },
+  {
+    name: "Iwosan Wellness Centre",
+    description: "Preventive health centre in Victoria Island, Lagos, combining medical wellness assessments with lifestyle wellness such as yoga, nutrition, fitness and weight management.",
+    category: "Wellness Centre",
+    url: "https://iwosanwellness.com",
+    color: "accent",
+    logo: iwosanWellnessLogo,
     logoBg: "bg-white",
   },
 ];
