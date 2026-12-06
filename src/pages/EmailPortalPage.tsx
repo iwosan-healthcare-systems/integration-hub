@@ -9,6 +9,7 @@ const portalUrls: Partial<Record<string, string>> = {
   "Eurapharma Care Services Nigeria Limited": "https://outlook.office365.com/mail/",
   "Paelon Memorial Hospital Limited": "https://webmail.paelonmemorial.com/",
   "IASO Medipark Limited": "https://outlook.office365.com/mail/",
+  "Iwosan Wellness Centre": "https://outlook.office365.com/mail/",
 };
 
 const emailPortalSubsidiaries = subsidiaries;
@@ -43,6 +44,12 @@ const portalStyles: Record<string, { accent: string; badge: string; logoHalo: st
     badge: "bg-amber-500/10 text-amber-700",
     logoHalo: "bg-amber-500/20",
     surface: "from-amber-500/10 via-background to-background",
+  },
+  "Iwosan Wellness Centre": {
+    accent: "bg-teal-500",
+    badge: "bg-teal-500/10 text-teal-700",
+    logoHalo: "bg-teal-500/20",
+    surface: "from-teal-500/10 via-background to-background",
   },
   default: {
     accent: "bg-muted-foreground",

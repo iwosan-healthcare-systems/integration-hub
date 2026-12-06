@@ -191,10 +191,10 @@ const ResourcesPage = () => {
                 <p className="font-sans uppercase tracking-[0.2em] text-accent text-[10px] font-medium mb-2">
                   SharePoint Access
                 </p>
-                <h2 className="text-xl sm:text-2xl font-bold mb-2">Can't find what you need?</h2>
+                <h2 className="text-xl sm:text-2xl font-bold mb-2">Explore the Standards Library</h2>
                 <p className="font-sans text-sm text-white/65 leading-relaxed">
-                  Open the full library on SharePoint to search all signed-off documents across every specialty,
-                  function and service.
+                  View every approved SOP, policy, guideline and clinical pathway in one place, organised by
+                  specialty, function and service on SharePoint.
                 </p>
               </div>
               <a
