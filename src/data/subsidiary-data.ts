@@ -107,6 +107,55 @@ export const subsidiaryPortals: SubsidiaryPortal[] = [
   },
 
   {
+    slug: "iwosan-wellness",
+    name: "Iwosan Wellness Centre",
+    shortName: "Iwosan Wellness",
+    category: "Wellness Centre",
+    tagline: "Immersive. Tranquil. Rejuvenating.",
+    overview:
+      "Iwosan Wellness Centre is a preventive health centre on Victoria Island, Lagos, built on the belief that true wellness is a balance of physical, mental and emotional health. Prioritising prevention over cure, the centre deliberately fuses medical and lifestyle wellness under one roof: tiered medical wellness assessments with diagnostics and screenings, alongside yoga, pilates, meditation, nutritional guidance, fitness programmes, vitamin infusions, weight management and smoking cessation support for individuals and corporate clients.",
+    logo: iwosanWellnessLogo,
+    logoBg: "bg-white",
+
+    website: "https://iwosanwellness.com",
+    emailPortal: {
+      label: "Outlook 365 Mail",
+      url: "https://outlook.office365.com/mail/",
+      available: true,
+    },
+    hrPortal: {
+      label: "HR Portal",
+      url: "https://hrportal.lagoonhospitals.com/",
+      available: true,
+    },
+    emr: {
+      label: "EMR System",
+      url: "http://192.168.120.9:300/Login.aspx?Logout=1&RefURL=",
+      available: true,
+    },
+
+    itSupport: {
+      email: "itsupport@lagoonhospitals.com",
+      phone: null,
+      helpdeskUrl: null,
+      hours: "Monday – Friday, 8 am – 6 pm",
+    },
+
+    theme: {
+      accent: "bg-teal-500",
+      accentText: "text-teal-600",
+      heroBg: "from-teal-500/15 via-teal-500/5 to-background",
+      stripe: "bg-teal-500",
+      badge: "bg-teal-500/10 text-teal-700 dark:text-teal-400",
+      glow: "hover:shadow-teal-500/20",
+      iconColor: "text-teal-500",
+      cardBg: "bg-teal-500/5",
+      cardBorder: "border-teal-500/20",
+      cardBorderHover: "hover:border-teal-500/60 hover:bg-teal-500/10",
+    },
+  },
+
+  {
     slug: "eurapharma-care-services",
     name: "Eurapharma Care Services Nigeria Limited",
     shortName: "Eurapharma Care",
@@ -250,55 +299,6 @@ export const subsidiaryPortals: SubsidiaryPortal[] = [
       cardBg: "bg-amber-500/5",
       cardBorder: "border-amber-500/20",
       cardBorderHover: "hover:border-amber-500/60 hover:bg-amber-500/10",
-    },
-  },
-
-  {
-    slug: "iwosan-wellness",
-    name: "Iwosan Wellness Centre",
-    shortName: "Iwosan Wellness",
-    category: "Wellness Centre",
-    tagline: "Immersive. Tranquil. Rejuvenating.",
-    overview:
-      "Iwosan Wellness Centre is a preventive health centre on Victoria Island, Lagos, built on the belief that true wellness is a balance of physical, mental and emotional health. Prioritising prevention over cure, the centre deliberately fuses medical and lifestyle wellness under one roof: tiered medical wellness assessments with diagnostics and screenings, alongside yoga, pilates, meditation, nutritional guidance, fitness programmes, vitamin infusions, weight management and smoking cessation support for individuals and corporate clients.",
-    logo: iwosanWellnessLogo,
-    logoBg: "bg-white",
-
-    website: "https://iwosanwellness.com",
-    emailPortal: {
-      label: "Outlook 365 Mail",
-      url: "https://outlook.office365.com/mail/",
-      available: true,
-    },
-    hrPortal: {
-      label: "HR Portal",
-      url: "https://hrportal.lagoonhospitals.com/",
-      available: true,
-    },
-    emr: {
-      label: "EMR System",
-      url: "http://192.168.120.9:300/Login.aspx?Logout=1&RefURL=",
-      available: true,
-    },
-
-    itSupport: {
-      email: "itsupport@lagoonhospitals.com",
-      phone: null,
-      helpdeskUrl: null,
-      hours: "Monday – Friday, 8 am – 6 pm",
-    },
-
-    theme: {
-      accent: "bg-teal-500",
-      accentText: "text-teal-600",
-      heroBg: "from-teal-500/15 via-teal-500/5 to-background",
-      stripe: "bg-teal-500",
-      badge: "bg-teal-500/10 text-teal-700 dark:text-teal-400",
-      glow: "hover:shadow-teal-500/20",
-      iconColor: "text-teal-500",
-      cardBg: "bg-teal-500/5",
-      cardBorder: "border-teal-500/20",
-      cardBorderHover: "hover:border-teal-500/60 hover:bg-teal-500/10",
     },
   },
 ];

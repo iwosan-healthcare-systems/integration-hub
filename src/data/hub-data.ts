@@ -58,6 +58,15 @@ export const subsidiaries = [
     logoBg: "bg-white",
   },
   {
+    name: "Iwosan Wellness Centre",
+    description: "Preventive health centre in Victoria Island, Lagos, combining medical wellness assessments with lifestyle wellness such as yoga, nutrition, fitness and weight management.",
+    category: "Wellness Centre",
+    url: "https://iwosanwellness.com",
+    color: "accent",
+    logo: iwosanWellnessLogo,
+    logoBg: "bg-white",
+  },
+  {
     name: "Eurapharma Care Services Nigeria Limited",
     description: "Healthcare services and pharmaceutical care provider delivering medical supply solutions and patient support services across Nigeria.",
     category: "Hospital",
@@ -82,15 +91,6 @@ export const subsidiaries = [
     url: "https://www.iasomedipark.com",
     color: "primary",
     logo: iasoLogo,
-    logoBg: "bg-white",
-  },
-  {
-    name: "Iwosan Wellness Centre",
-    description: "Preventive health centre in Victoria Island, Lagos, combining medical wellness assessments with lifestyle wellness such as yoga, nutrition, fitness and weight management.",
-    category: "Wellness Centre",
-    url: "https://iwosanwellness.com",
-    color: "accent",
-    logo: iwosanWellnessLogo,
     logoBg: "bg-white",
   },
 ];
