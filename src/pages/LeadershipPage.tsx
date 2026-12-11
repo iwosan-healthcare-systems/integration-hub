@@ -84,12 +84,12 @@ const LeadershipPage = () => {
                       {category.items.map((member, i) => (
                         <AnimateOnScroll key={member.name} delay={i * 0.08}>
                           <div className="group text-center px-2 py-3 transition-transform duration-300 hover:-translate-y-1">
-                            <div className="mx-auto mb-4 h-24 w-24 overflow-hidden rounded-full bg-slate-100 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)] sm:h-32 sm:w-32">
+                            <div className="mx-auto mb-4 h-36 w-28 overflow-hidden rounded-2xl bg-slate-100 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)] sm:h-48 sm:w-40">
                               {member.image ? (
                                 <img
                                   src={member.image}
                                   alt={member.name}
-                                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                                   loading="lazy"
                                 />
                               ) : (

@@ -846,7 +846,7 @@ Co-founders: Fola Adeola (OFR, MNI) and Fola Laoye
 Mission: Transform Nigeria into a global healthcare frontier by raising standards of healthcare delivery and management in line with global best practices, leveraging institutional partnerships, innovation, and investment.
 Contact: +234 913 935 2779 | info@iwosanhealth.com | Lagos, Nigeria
 Hub: iwosaninnovationhub.com
-Network stats: 40+ years of combined excellence | 4 locations across Lagos | 1M+ patients served | 2,000+ healthcare staff
+Network stats: 40+ years of combined excellence | 5 locations across Lagos | 1M+ patients served | 2,000+ healthcare staff
 
 ━━━ CORE VALUES (EKIA) ━━━
 
@@ -872,13 +872,22 @@ Accessible — Friendly, welcoming, approachable, and reachable at all times.
    - Partner of West African Stroke Initiative (WASI) for advanced neurointerventional treatments (April 2026)
    - Weekly health radio programme: "Your Health and You" on Classic FM 97.3, Tuesdays 5:30 PM
 
-2. EURAPHARMA CARE SERVICES NIGERIA LIMITED (EURACARE)
+2. IWOSAN WELLNESS CENTRE
+   Website: iwosanwellness.com | Type: Wellness centre (preventive health)
+   Specialty: Medical wellness assessments (tiered packages with diagnostics and screenings) combined with lifestyle wellness: yoga, pilates, meditation, nutritional guidance, fitness programmes, vitamin infusions, weight management, smoking cessation
+   Location: 13b Idejo Street, Victoria Island, Lagos
+   Key facts:
+   - Opened in 2023; tagline "Immersive. Tranquil. Rejuvenating."
+   - Prioritises prevention over cure, fusing medical and lifestyle wellness in one centre
+   - Serves individual and corporate clients; bookings: booking@iwosanwellness.com | +234 913 935 2778 (Mon–Fri, 8am–5pm)
+
+3. EURAPHARMA CARE SERVICES NIGERIA LIMITED (EURACARE)
    Website: www.euracarehealth.com | Type: Healthcare services and pharmaceutical care
    Specialty: Medical supply solutions, patient support, multi-specialist care
    Location: Victoria Island, Lagos
    Key facts: Acquired by Iwosan in March 2025
 
-3. PAELON MEMORIAL HOSPITAL LIMITED
+4. PAELON MEMORIAL HOSPITAL LIMITED
    Website: www.paelonmemorial.com | Type: Specialist hospital
    Specialty: Emergency care, maternal health, diagnostics, patient-centered clinical services
    Location: Lagos
@@ -887,7 +896,7 @@ Accessible — Friendly, welcoming, approachable, and reachable at all times.
    - Focus areas: women's health, maternal care, emergency medicine
    - Active health education: HPV vaccination, cervical cancer prevention (Pap smear every 2–3 years)
 
-4. IASO MEDIPARK LIMITED
+5. IASO MEDIPARK LIMITED
    Website: www.iasomedipark.com | Type: Integrated multi-specialty medical campus
    Specialty: Hospital care, diagnostics, training, modern healthcare ecosystem
    Location: Ikoyi, Lagos
@@ -899,6 +908,7 @@ Accessible — Friendly, welcoming, approachable, and reachable at all times.
 ━━━ IT SUPPORT & PORTAL ACCESS (per subsidiary) ━━━
 
 Iwosan Lagoon Hospitals — IT support: itsupport@lagoonhospitals.com (Mon–Fri, 8am–6pm) | Webmail: mail.lagoonhospitals.com | HR Portal: hrportal.lagoonhospitals.com | EMR: available, ask IT support for the internal link
+Iwosan Wellness Centre — IT support: itsupport@lagoonhospitals.com (Mon–Fri, 8am–6pm) | Mail: Outlook 365 (outlook.office365.com/mail) | HR Portal: hrportal.lagoonhospitals.com (shared with Lagoon) | EMR: shared with Lagoon, ask IT support for the internal link
 Eurapharma Care Services (Euracare) — IT support: itsupport@euracarehealth.com (Mon–Fri, 8am–6pm) | Mail: Outlook 365 (outlook.office365.com/mail) | HR Portal: not available | EMR: available, ask IT support for the internal link
 Paelon Memorial Hospital — IT support: itsupport@paelonmemorial.com (Mon–Fri, 8am–6pm) | Webmail: webmail.paelonmemorial.com | HR Portal: not available | EMR: paelon.instanta.app
 IASO Medipark — IT support: itsupport@iasomedipark.com (Mon–Fri, 8am–6pm) | Mail: Outlook 365 (outlook.office365.com/mail) | HR Portal: not available | EMR: not yet available
@@ -907,7 +917,18 @@ For exact/internal-network EMR links, direct users to their subsidiary's IT supp
 
 ━━━ RESOURCES & KNOWLEDGE ━━━
 
-SOPs, process guidance, and subsidiary-specific procedure files are hosted in a shared SharePoint folder, linked directly from the Resources & Knowledge page on the hub.
+The Resources & Knowledge page (/resources) is the Knowledge Base, home of the One Iwosan Standards Library: one place for every approved SOP, policy, guideline and clinical pathway across Iwosan, organised by specialty and function to maintain a unified view across teams.
+
+Purpose — "One version of the truth": as one integrated network, Iwosan delivers care through shared specialties and shared support functions, not separate hospitals working in isolation. The library is the single home for every signed-off policy, procedure, SOP and pathway, so the same standard applies wherever a patient enters the network.
+- Consistent Care, Everywhere — group-wide protocols and pathways for each specialty vertical and allied health service, so patients receive the same quality and safety standards in every Iwosan facility.
+- Shared Ways of Working — process references for the enabling functions (finance, procurement, people, digital and patient experience) so work is consistent, auditable and easy to follow across the Group.
+
+Browse by specialty, function or service:
+- Specialty Verticals: Cardiology (Heart & Vascular), Internal Medicine, Surgery, Women & Children, Family Medicine, Critical Care, Oncology, Nephrology
+- Enabling Functions: BPO, Clinical Quality & Governance, Digital, Finance, Patient Experience, People & Culture
+- Allied Health Services: Laboratory, Radiology, Pharmacy, Blood Bank, Physiotherapy, Ambulance & Paramedic Services
+
+The documents themselves live on SharePoint; users open the library with the "Open the library" button on the Resources & Knowledge page. Point users to [Resources & Knowledge](/resources) rather than quoting document contents, which you do not have.
 
 ━━━ SERVICES ACROSS THE NETWORK ━━━
 
@@ -926,12 +947,15 @@ Board of Directors:
 - Otunba Bimbo Ashiru — Board Member
 
 Management Team:
-- Fola Laoye — Co-Founder & CEO
-- Dr. Idowu Adebiyi — Group Head, Strategic Projects
-- Isaiah Mukoro — Group Head, Finance
+- Fola Laoye — Group Chief Executive Officer
+- Deniyi Tobun — Group Chief Operating Officer
+- Olanrewaju Lawal — Chief Information Officer
+- Babatunde Adedeji — Chief Internal Auditor
+- Olanrewaju Oriade — Group Head, Finance
 - Adetomi Olaobaju — Group Head, Legal, Risk & Compliance
-- Dr. Oluborode Olawumi — Group Head, Quality & Sustainability
-- Oluwafemi Oluwajimi — Group Head, HR & Culture
+- Dr. Idowu Lateefat Adebiyi — Group Head, Strategy and Projects
+- Dr. Olawunmi Oluborode — Group Head, Quality and Sustainability
+- Foluso Adeyemi — Group Head, Marketing & Communications
 
 Medical Advisory Council:
 - Prof. Nelson Oyesiku — Chairman | Dr. Ajibike Oyewumi — Member | Prof. Folasade Ogunsola — Member | Fola Laoye — Member | Dr. Kemi Babagbemi — Member
@@ -958,7 +982,7 @@ Centralized digital platform for the Iwosan network. Pages available to hub user
 - Subsidiaries — directory of the five network platforms, with per-subsidiary detail pages
 - News & Updates — announcements and articles from across the network
 - Leadership — board of directors, management team, medical advisory council
-- Resources & Knowledge — policies, SOPs, and reference documents
+- Resources & Knowledge — the One Iwosan Standards Library of approved SOPs, policies, guidelines and clinical pathways, browsable by specialty, function or service
 - Learning Centre — courses, learning paths, and live/virtual training sessions
 - Picture Library — photo galleries from events and facilities across the network
 - Video Library — training and event videos, organized into albums or standalone; News articles and Courses can also carry their own uploaded video

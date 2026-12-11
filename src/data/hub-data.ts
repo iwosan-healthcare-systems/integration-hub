@@ -3,8 +3,12 @@ import paelonLogo from "@/assets/logos/paelon-logo.webp";
 import iasoLogo from "@/assets/logos/iaso-logo.webp";
 import euracareLogo from "@/assets/logos/euracare-logo.svg";
 import iwosanWellnessLogo from "@/assets/logos/iwosan-wellness-logo.webp";
-import adebiyiImg from "@/assets/adebiyi.webp";
-import mukoroImg from "@/assets/mukoro.webp";
+import drIdowuAdebiyiImg from "@/assets/team/dr-idowu-adebiyi.webp";
+import deniyiTobunImg from "@/assets/team/deniyi-tobun.webp";
+import olanrewajuLawalImg from "@/assets/team/olanrewaju-lawal.webp";
+import babatundeAdedejiImg from "@/assets/team/babatunde-adedeji.webp";
+import olanrewajuOriadeImg from "@/assets/team/olanrewaju-oriade.webp";
+import folusoAdeyemiImg from "@/assets/team/foluso-adeyemi.webp";
 import folaAdeolaImg from "@/assets/team/fola-adeola.webp";
 import folaLaoyeImg from "@/assets/team/fola-laoye.webp";
 import oladapoOshinusiImg from "@/assets/team/oladapo-oshinusi.webp";
@@ -16,7 +20,6 @@ import otunbaBimboAshiruImg from "@/assets/team/otunba-bimbo-ashiru.webp";
 import adetomiOlaobajuImg from "@/assets/team/adetomi-olaobaju.webp";
 import drAjibikeOyewumiImg from "@/assets/team/dr-ajibike-oyewumi.webp";
 import drOluboredeOlawumiImg from "@/assets/team/dr-oluborede-olawumi.webp";
-import mrOluwafemiOluwajimiImg from "@/assets/team/mr-oluwafemi-oluwajimi.webp";
 import profFolasadeOgunsolaImg from "@/assets/team/prof-folasade-ogunsola.webp";
 import drKemiBabagbemiImg from "@/assets/team/dr-kemi-babagbemi.webp";
 export const coreValues = [
@@ -141,33 +144,48 @@ export const leadership = {
   management: [
     {
       name: "Fola Laoye",
-      role: "Co-Founder & CEO",
+      role: "Group Chief Executive Officer",
       image: folaLaoyeImg,
     },
     {
-      name: "Dr. Idowu Adebiyi",
-      role: "Group Head, Strategic Projects",
-      image: adebiyiImg,
+      name: "Deniyi Tobun",
+      role: "Group Chief Operating Officer",
+      image: deniyiTobunImg,
     },
     {
-      name: "Isaiah Mukoro",
+      name: "Olanrewaju Lawal",
+      role: "Chief Information Officer",
+      image: olanrewajuLawalImg,
+    },
+    {
+      name: "Babatunde Adedeji",
+      role: "Chief Internal Auditor",
+      image: babatundeAdedejiImg,
+    },
+    {
+      name: "Olanrewaju Oriade",
       role: "Group Head, Finance",
-      image: mukoroImg,
+      image: olanrewajuOriadeImg,
     },
     {
       name: "Adetomi Olaobaju",
-      role: "Group Head, Legal, Risk and Compliance",
+      role: "Group Head, Legal, Risk & Compliance",
       image: adetomiOlaobajuImg,
     },
     {
-      name: "Dr. Oluborode Olawumi",
+      name: "Dr. Idowu Lateefat Adebiyi",
+      role: "Group Head, Strategy and Projects",
+      image: drIdowuAdebiyiImg,
+    },
+    {
+      name: "Dr. Olawunmi Oluborode",
       role: "Group Head, Quality and Sustainability",
       image: drOluboredeOlawumiImg,
     },
     {
-      name: "Oluwafemi Oluwajimi",
-      role: "Group Head, HR & Culture",
-      image: mrOluwafemiOluwajimiImg,
+      name: "Foluso Adeyemi",
+      role: "Group Head, Marketing & Communications",
+      image: folusoAdeyemiImg,
     },
   ],
   medicalAdvisoryCouncil: [
