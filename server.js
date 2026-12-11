@@ -949,11 +949,11 @@ Board of Directors:
 Management Team:
 - Fola Laoye — Group Chief Executive Officer
 - Deniyi Tobun — Group Chief Operating Officer
+- Dr. Idowu Lateefat Adebiyi — Group Head, Strategy and Projects
 - Olanrewaju Lawal — Chief Information Officer
 - Babatunde Adedeji — Chief Internal Auditor
 - Olanrewaju Oriade — Group Head, Finance
 - Adetomi Olaobaju — Group Head, Legal, Risk & Compliance
-- Dr. Idowu Lateefat Adebiyi — Group Head, Strategy and Projects
 - Dr. Olawunmi Oluborode — Group Head, Quality and Sustainability
 - Foluso Adeyemi — Group Head, Marketing & Communications
 

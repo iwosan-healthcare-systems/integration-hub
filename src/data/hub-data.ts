@@ -153,6 +153,11 @@ export const leadership = {
       image: deniyiTobunImg,
     },
     {
+      name: "Dr. Idowu Lateefat Adebiyi",
+      role: "Group Head, Strategy and Projects",
+      image: drIdowuAdebiyiImg,
+    },
+    {
       name: "Olanrewaju Lawal",
       role: "Chief Information Officer",
       image: olanrewajuLawalImg,
@@ -171,11 +176,6 @@ export const leadership = {
       name: "Adetomi Olaobaju",
       role: "Group Head, Legal, Risk & Compliance",
       image: adetomiOlaobajuImg,
-    },
-    {
-      name: "Dr. Idowu Lateefat Adebiyi",
-      role: "Group Head, Strategy and Projects",
-      image: drIdowuAdebiyiImg,
     },
     {
       name: "Dr. Olawunmi Oluborode",
