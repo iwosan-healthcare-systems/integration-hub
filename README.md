@@ -45,7 +45,7 @@ Some content (company overview, leadership bios, subsidiary directory, milestone
 | Production | `master` | AWS EC2 (`Integration-Hub`, nginx) | AWS EC2 (`Integration-Hub`, pm2) | AWS EC2 (`Integration-Hub-DB`, Postgres, private subnet) |
 | UAT | `develop` | Netlify | Railway | Railway Postgres |
 
-Production deploys automatically on every push to `master` via a GitHub Actions workflow (`.github/workflows/deploy.yml`) running on a self-hosted runner installed on `Integration-Hub` — no inbound SSH exposure is needed for CI/CD. UAT redeploys automatically via Netlify's and Railway's own native GitHub integrations on push to `develop`.
+Production deploys automatically on every push to `master` via a GitHub Actions workflow (`.github/workflows/deploy.yml`) running on a self-hosted runner installed on `Integration-Hub` — no inbound SSH exposure is needed for CI/CD. The workflow also installs the Nginx upload-size include, validates the Nginx configuration, and reloads Nginx before restarting the API. UAT redeploys automatically via Netlify's and Railway's own native GitHub integrations on push to `develop`.
 
 See [`deploy/nginx.conf`](deploy/nginx.conf) and [`ecosystem.config.cjs`](ecosystem.config.cjs) for the production nginx and pm2 configuration.
 

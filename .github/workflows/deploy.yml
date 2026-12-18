@@ -16,4 +16,7 @@ jobs:
           npm install
           npm run build
           npm run migrate
+          sudo -n install -m 0644 deploy/nginx-upload-limits.conf /etc/nginx/conf.d/iwosan-upload-limits.conf
+          sudo -n nginx -t
+          sudo -n systemctl reload nginx
           pm2 restart iwosan-integration-hub-api
