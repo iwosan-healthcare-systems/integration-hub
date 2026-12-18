@@ -252,10 +252,66 @@ export async function getResourceDocuments(): Promise<{ documents: ResourceDocum
 
 export type ResourceDocumentInput = {
   title: string; description: string; category: string; fileName?: string;
-  fileData?: string; sortOrder?: number;
+  file?: File; sortOrder?: number;
 };
 
+const RESOURCE_MIME_BY_EXTENSION: Record<string, string> = {
+  pdf: 'application/pdf', doc: 'application/msword', dot: 'application/msword',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  docm: 'application/vnd.ms-word.document.macroEnabled.12',
+  dotx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.template',
+  dotm: 'application/vnd.ms-word.template.macroEnabled.12',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  pptm: 'application/vnd.ms-powerpoint.presentation.macroEnabled.12',
+  pps: 'application/vnd.ms-powerpoint',
+  ppsx: 'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
+  potx: 'application/vnd.openxmlformats-officedocument.presentationml.template',
+  xls: 'application/vnd.ms-excel',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  xlsm: 'application/vnd.ms-excel.sheet.macroEnabled.12',
+  xlsb: 'application/vnd.ms-excel.sheet.binary.macroEnabled.12',
+  xltx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.template',
+  odt: 'application/vnd.oasis.opendocument.text',
+  ods: 'application/vnd.oasis.opendocument.spreadsheet',
+  odp: 'application/vnd.oasis.opendocument.presentation',
+  rtf: 'application/rtf', txt: 'text/plain', md: 'text/markdown', csv: 'text/csv', tsv: 'text/tab-separated-values',
+  zip: 'application/zip',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+};
+
+async function uploadResourceDocument(input: ResourceDocumentInput, id?: number): Promise<{ document: ResourceDocument | null; error: string | null }> {
+  if (!input.file) return { document: null, error: 'Choose a document to upload.' };
+  const extension = input.file.name.split('.').pop()?.toLowerCase() ?? '';
+  const acceptedMimeTypes = Object.values(RESOURCE_MIME_BY_EXTENSION);
+  const contentType = acceptedMimeTypes.includes(input.file.type)
+    ? input.file.type
+    : RESOURCE_MIME_BY_EXTENSION[extension] || '';
+  if (!contentType) return { document: null, error: 'This file format is not supported.' };
+  const query = new URLSearchParams({
+    title: input.title, description: input.description, category: input.category,
+    fileName: input.file.name, sortOrder: String(input.sortOrder ?? 0),
+  });
+  if (id) query.set('id', String(id));
+  try {
+    const token = getStoredToken();
+    const response = await fetch(`${API_BASE}/api/admin/cms/resource-documents/upload?${query}`, {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': contentType, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: input.file,
+    });
+    let result: { document?: ResourceDocument; error?: string } = {};
+    try { result = await response.json(); } catch { /* handled below */ }
+    if (!response.ok) return { document: null, error: result.error || `Upload failed (${response.status})` };
+    return { document: result.document ?? null, error: null };
+  } catch (err) {
+    console.error('Resource document upload failed:', err);
+    return { document: null, error: 'Upload could not reach the server. Check your connection and try again.' };
+  }
+}
+
 export async function createResourceDocument(input: ResourceDocumentInput): Promise<{ document: ResourceDocument | null; error: string | null }> {
+  if (input.file) return uploadResourceDocument(input);
   const { data, error } = await apiFetch<{ document: ResourceDocument }>('/admin/cms/resource-documents', {
     method: 'POST', body: JSON.stringify(input),
   });
@@ -263,6 +319,7 @@ export async function createResourceDocument(input: ResourceDocumentInput): Prom
 }
 
 export async function updateResourceDocument(id: number, input: ResourceDocumentInput): Promise<{ document: ResourceDocument | null; error: string | null }> {
+  if (input.file) return uploadResourceDocument(input, id);
   const { data, error } = await apiFetch<{ document: ResourceDocument }>(`/admin/cms/resource-documents/${id}`, {
     method: 'PATCH', body: JSON.stringify(input),
   });

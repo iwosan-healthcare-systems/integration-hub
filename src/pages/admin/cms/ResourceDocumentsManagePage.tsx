@@ -13,15 +13,6 @@ import {
 const categories = ['Brand Guidelines', 'Approved Templates', 'Corporate Resources', 'Entity Resources', 'Other'];
 const emptyForm: ResourceDocumentInput = { title: '', description: '', category: categories[0], sortOrder: 0 };
 
-function readFile(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Could not read file'));
-    reader.onerror = () => reject(new Error('Could not read file'));
-    reader.readAsDataURL(file);
-  });
-}
-
 export default function ResourceDocumentsManagePage() {
   const [documents, setDocuments] = useState<ResourceDocument[]>([]);
   const [loading, setLoading] = useState(true);
@@ -50,23 +41,20 @@ export default function ResourceDocumentsManagePage() {
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!editing && !file) { setError('Choose a document to upload.'); return; }
+    if (file && file.size > 50 * 1024 * 1024) { setError('Document must be 50 MB or smaller.'); return; }
     setSaving(true); setError('');
-    try {
-      const input: ResourceDocumentInput = { ...form };
-      if (file) { input.fileName = file.name; input.fileData = await readFile(file); }
-      const result = editing
-        ? await updateResourceDocument(editing.id, input)
-        : await createResourceDocument(input);
-      if (result.error || !result.document) { setError(result.error || 'Could not save resource.'); return; }
-      setDocuments((current) => {
-        const exists = current.some((item) => item.id === result.document!.id);
-        return exists ? current.map((item) => item.id === result.document!.id ? result.document! : item) : [...current, result.document!];
-      });
-      toast.success(editing ? 'Resource updated' : 'Resource added');
-      reset();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not read document.');
-    } finally { setSaving(false); }
+    const input: ResourceDocumentInput = { ...form, ...(file ? { file } : {}) };
+    const result = editing
+      ? await updateResourceDocument(editing.id, input)
+      : await createResourceDocument(input);
+    if (result.error || !result.document) { setError(result.error || 'Could not save resource.'); setSaving(false); return; }
+    setDocuments((current) => {
+      const exists = current.some((item) => item.id === result.document!.id);
+      return exists ? current.map((item) => item.id === result.document!.id ? result.document! : item) : [...current, result.document!];
+    });
+    toast.success(editing ? 'Resource updated' : 'Resource added');
+    reset();
+    setSaving(false);
   };
 
   const remove = async (item: ResourceDocument) => {
@@ -100,7 +88,7 @@ export default function ResourceDocumentsManagePage() {
             <div className="space-y-1.5"><Label htmlFor="resource-category">Category</Label><select id="resource-category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">{categories.map((category) => <option key={category}>{category}</option>)}</select></div>
           </div>
           <div className="space-y-1.5"><Label htmlFor="resource-description">Description</Label><textarea id="resource-description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} className="w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm" placeholder="Briefly explain what this resource is for." /></div>
-          <div className="space-y-1.5"><Label htmlFor="resource-file">Document {editing && '(optional replacement)'}</Label><Input id="resource-file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" onChange={(e) => setFile(e.target.files?.[0] ?? null)} required={!editing} />{editing && <p className="text-xs text-muted-foreground">Current file: {editing.fileName}</p>}<p className="text-xs text-muted-foreground">PDF, Word, PowerPoint, or Excel. Maximum 15 MB.</p></div>
+          <div className="space-y-1.5"><Label htmlFor="resource-file">Document {editing && '(optional replacement)'}</Label><Input id="resource-file" type="file" accept=".pdf,.doc,.docx,.docm,.dot,.dotx,.dotm,.ppt,.pptx,.pptm,.pps,.ppsx,.potx,.xls,.xlsx,.xlsm,.xlsb,.xltx,.odt,.ods,.odp,.rtf,.txt,.md,.csv,.tsv,.zip,.png,.jpg,.jpeg,.gif,.webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)} required={!editing} />{editing && <p className="text-xs text-muted-foreground">Current file: {editing.fileName}</p>}<p className="text-xs text-muted-foreground">Office and OpenDocument files, PDF, text, CSV/TSV, ZIP, and common images. Maximum 50 MB.</p></div>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <Button type="submit" disabled={saving} className="gap-2"><Upload className="h-4 w-4" />{saving ? 'Saving…' : editing ? 'Save changes' : 'Upload resource'}</Button>
         </form>

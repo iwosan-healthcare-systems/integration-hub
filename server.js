@@ -315,19 +315,59 @@ app.get('/api/resource-files/:id', requireAuth, async (req, res) => {
 
 const router = express.Router();
 
-const RESOURCE_FILE_TYPES = new Set([
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  'application/vnd.ms-powerpoint',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-  'application/vnd.ms-excel',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-]);
-const MAX_RESOURCE_FILE_BYTES = 15 * 1024 * 1024;
+const RESOURCE_FILE_MIME_BY_EXTENSION = {
+  pdf: 'application/pdf',
+  doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  docm: 'application/vnd.ms-word.document.macroEnabled.12', dot: 'application/msword', dotx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.template', dotm: 'application/vnd.ms-word.template.macroEnabled.12',
+  ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', pptm: 'application/vnd.ms-powerpoint.presentation.macroEnabled.12', pps: 'application/vnd.ms-powerpoint', ppsx: 'application/vnd.openxmlformats-officedocument.presentationml.slideshow', potx: 'application/vnd.openxmlformats-officedocument.presentationml.template',
+  xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xlsm: 'application/vnd.ms-excel.sheet.macroEnabled.12', xlsb: 'application/vnd.ms-excel.sheet.binary.macroEnabled.12', xltx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.template',
+  odt: 'application/vnd.oasis.opendocument.text', ods: 'application/vnd.oasis.opendocument.spreadsheet', odp: 'application/vnd.oasis.opendocument.presentation',
+  rtf: 'application/rtf', txt: 'text/plain', md: 'text/markdown', csv: 'text/csv', tsv: 'text/tab-separated-values',
+  zip: 'application/zip',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+};
+const RESOURCE_FILE_TYPES = new Set(Object.values(RESOURCE_FILE_MIME_BY_EXTENSION));
+function resourceFileMimeType(fileName) {
+  const extension = String(fileName ?? '').split('.').pop()?.toLowerCase() ?? '';
+  return RESOURCE_FILE_MIME_BY_EXTENSION[extension] ?? null;
+}
+const MAX_RESOURCE_FILE_BYTES = 50 * 1024 * 1024;
+const normalizedResourceMimeType = (value) => String(value ?? '').split(';', 1)[0].trim().toLowerCase();
 const mapResourceDocument = (r) => ({
   id: r.id, title: r.title, description: r.description, category: r.category,
   fileName: r.file_name, mimeType: r.mime_type, fileSize: Number(r.file_size), sortOrder: r.sort_order,
+});
+
+router.post('/admin/cms/resource-documents/upload', requireAuth, express.raw({
+  type: '*/*',
+  limit: MAX_RESOURCE_FILE_BYTES,
+}), async (req, res) => {
+  if (!isCmsEditor(req.authUser)) return res.status(403).json({ error: 'Access required' });
+  const { title, description = '', category, fileName = 'document', sortOrder = '0', id } = req.query;
+  const mimeType = resourceFileMimeType(fileName);
+  const data = req.body;
+  if (!String(title ?? '').trim() || !String(category ?? '').trim()) return res.status(400).json({ error: 'Title and category are required' });
+  if (!mimeType) return res.status(400).json({ error: 'This file format is not supported.' });
+  if (!Buffer.isBuffer(data) || !data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be 50 MB or smaller' });
+  const safeFileName = String(fileName).replace(/[\\/\r\n\0]/g, '_').slice(0, 255);
+  try {
+    const rows = id
+      ? await db(
+          `UPDATE resource_documents SET title=$1, description=$2, category=$3, sort_order=$4, file_name=$5, mime_type=$6, file_size=$7, data=$8, updated_at=NOW()
+           WHERE id=$9 RETURNING id, title, description, category, file_name, mime_type, file_size, sort_order`,
+          [String(title).trim(), String(description).trim(), String(category).trim(), Number(sortOrder) || 0, safeFileName, mimeType, data.length, data, Number(id)]
+        )
+      : await db(
+          `INSERT INTO resource_documents (title, description, category, file_name, mime_type, file_size, data, sort_order)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id, title, description, category, file_name, mime_type, file_size, sort_order`,
+          [String(title).trim(), String(description).trim(), String(category).trim(), safeFileName, mimeType, data.length, data, Number(sortOrder) || 0]
+        );
+    if (!rows[0]) return res.status(404).json({ error: 'Resource not found' });
+    return res.status(id ? 200 : 201).json({ document: mapResourceDocument(rows[0]) });
+  } catch (err) {
+    console.error('POST /admin/cms/resource-documents/upload error:', err);
+    return res.status(500).json({ error: 'Could not save resource' });
+  }
 });
 
 router.get('/resource-documents', requireAuth, async (_req, res) => {
@@ -345,9 +385,9 @@ router.post('/admin/cms/resource-documents', requireAuth, async (req, res) => {
   const { title, description = '', category, fileData, sortOrder = 0 } = req.body ?? {};
   if (!title?.trim() || !category?.trim() || !fileData) return res.status(400).json({ error: 'Title, category, and a document are required' });
   const match = /^data:([^;]+);base64,([\s\S]+)$/.exec(fileData);
-  if (!match || !RESOURCE_FILE_TYPES.has(match[1])) return res.status(400).json({ error: 'Upload a PDF, Word, PowerPoint, or Excel document' });
+  if (!match || !RESOURCE_FILE_TYPES.has(normalizedResourceMimeType(match[1]))) return res.status(400).json({ error: 'This file format is not supported.' });
   const data = Buffer.from(match[2], 'base64');
-  if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be smaller than 15 MB' });
+  if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be 50 MB or smaller' });
   const fileName = String(req.body.fileName || 'document').replace(/[\\/\r\n\0]/g, '_').slice(0, 255);
   try {
     const rows = await db(
@@ -372,9 +412,9 @@ router.patch('/admin/cms/resource-documents/:id', requireAuth, async (req, res) 
   const params = [title.trim(), String(description).trim(), category.trim(), Number(sortOrder) || 0];
   if (fileData) {
     const match = /^data:([^;]+);base64,([\s\S]+)$/.exec(fileData);
-    if (!match || !RESOURCE_FILE_TYPES.has(match[1])) return res.status(400).json({ error: 'Upload a PDF, Word, PowerPoint, or Excel document' });
+    if (!match || !RESOURCE_FILE_TYPES.has(normalizedResourceMimeType(match[1]))) return res.status(400).json({ error: 'This file format is not supported.' });
     const data = Buffer.from(match[2], 'base64');
-    if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be smaller than 15 MB' });
+    if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be 50 MB or smaller' });
     params.push(String(req.body.fileName || 'document').replace(/[\\/\r\n\0]/g, '_').slice(0, 255), match[1], data.length, data);
     fileFields = ', file_name = $5, mime_type = $6, file_size = $7, data = $8';
   }

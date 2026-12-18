@@ -5,10 +5,29 @@ import { toast } from 'sonner';
 import { AnimateOnScroll } from '@/hooks/useScrollAnimation';
 import { Seo } from '@/components/Seo';
 import { downloadResourceDocument, getResourceDocuments, type ResourceDocument } from '@/services/cmsService';
+import { Button } from '@/components/ui/button';
+
+const PAGE_SIZE = 6;
+
+function formatFileType(mimeType: string): string {
+  if (mimeType === 'application/pdf') return 'PDF';
+  if (mimeType.includes('word') || mimeType.includes('wordprocessingml') || mimeType === 'application/msword') return 'Word document';
+  if (mimeType.includes('presentationml') || mimeType === 'application/vnd.ms-powerpoint') return 'PowerPoint';
+  if (mimeType.includes('spreadsheetml') || mimeType.includes('excel') || mimeType.includes('spreadsheet')) return 'Excel spreadsheet';
+  if (mimeType.includes('opendocument.text')) return 'OpenDocument text';
+  if (mimeType.includes('opendocument.spreadsheet')) return 'OpenDocument spreadsheet';
+  if (mimeType.includes('opendocument.presentation')) return 'OpenDocument presentation';
+  if (mimeType === 'application/zip') return 'ZIP archive';
+  if (mimeType.startsWith('image/')) return 'Image';
+  if (mimeType === 'text/csv') return 'CSV spreadsheet';
+  if (mimeType.startsWith('text/')) return 'Text file';
+  return 'Document';
+}
 
 export default function ResourceDownloadsPage() {
   const [documents, setDocuments] = useState<ResourceDocument[]>([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     getResourceDocuments().then(({ documents: items }) => {
@@ -17,16 +36,18 @@ export default function ResourceDownloadsPage() {
     });
   }, []);
 
-  const groupedDocuments = useMemo(() => documents.reduce<Record<string, ResourceDocument[]>>((groups, item) => {
+  const pageCount = Math.max(1, Math.ceil(documents.length / PAGE_SIZE));
+  const visibleDocuments = documents.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const visibleGroups = useMemo(() => visibleDocuments.reduce<Record<string, ResourceDocument[]>>((groups, item) => {
     (groups[item.category] ??= []).push(item);
     return groups;
-  }, {}), [documents]);
+  }, {}), [visibleDocuments]);
 
   return (
     <>
       <Seo title="Shared Resource Downloads" description="Download approved brand guidelines, templates, and shared resources for Iwosan entities." path="/resource-downloads" />
       <section className="bg-resources-header px-6 py-12 sm:px-8 sm:py-16 lg:px-16">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-5xl">
           <Link to="/resources" className="mb-6 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"><ArrowLeft className="h-4 w-4" /> Resources &amp; Knowledge</Link>
           <AnimateOnScroll>
             <p className="mb-2 font-sans text-xs font-medium uppercase tracking-[0.2em] text-accent">Shared across our entities</p>
@@ -45,20 +66,20 @@ export default function ResourceDownloadsPage() {
               <p className="mt-1 text-sm text-muted-foreground">Approved downloads will appear here when they are published.</p>
             </div>
           ) : (
-            <div className="space-y-10">
-              {Object.entries(groupedDocuments).map(([category, items]) => (
+            <div className="space-y-7">
+              {Object.entries(visibleGroups).map(([category, items]) => (
                 <div key={category}>
-                  <h2 className="mb-4 font-serif text-xl font-semibold text-foreground">{category}</h2>
-                  <div className="grid gap-4 md:grid-cols-2">
+                  <h2 className="mb-3 font-serif text-lg font-semibold text-foreground">{category}</h2>
+                  <div className="grid gap-3 sm:grid-cols-2">
                     {items.map((item) => (
-                      <article key={item.id} className="flex items-start gap-4 rounded-xl border border-border/60 bg-background p-5 shadow-sm">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10"><FileText className="h-5 w-5 text-accent" /></div>
+                      <article key={item.id} className="flex items-start gap-3 rounded-lg border border-border/60 bg-background p-4 shadow-sm">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10"><FileText className="h-4 w-4 text-accent" /></div>
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-semibold text-foreground">{item.title}</h3>
-                          {item.description && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
-                          <p className="mt-3 break-all text-xs text-muted-foreground">{item.fileName} · {item.fileSize < 1024 * 1024 ? `${Math.max(1, Math.round(item.fileSize / 1024))} KB` : `${(item.fileSize / (1024 * 1024)).toFixed(1)} MB`}</p>
+                          <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
+                          {item.description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{item.description}</p>}
+                          <p className="mt-2 text-[11px] text-muted-foreground">{formatFileType(item.mimeType)} · {item.fileSize < 1024 * 1024 ? `${Math.max(1, Math.round(item.fileSize / 1024))} KB` : `${(item.fileSize / (1024 * 1024)).toFixed(1)} MB`}</p>
                         </div>
-                        <button type="button" onClick={async () => { const { error } = await downloadResourceDocument(item.id, item.fileName); if (error) toast.error(error); }} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90" aria-label={`Download ${item.title}`}>
+                        <button type="button" onClick={async () => { const { error } = await downloadResourceDocument(item.id, item.fileName); if (error) toast.error(error); }} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-3 py-2 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90" aria-label={`Download ${item.title}`}>
                           <Download className="h-4 w-4" /><span className="hidden sm:inline">Download</span>
                         </button>
                       </article>
@@ -66,6 +87,11 @@ export default function ResourceDownloadsPage() {
                   </div>
                 </div>
               ))}
+              {pageCount > 1 && <nav aria-label="Resource pages" className="flex items-center justify-center gap-2 pt-2">
+                <Button type="button" variant="outline" size="sm" disabled={page === 1} onClick={() => setPage((current) => current - 1)}>Previous</Button>
+                <span className="px-2 text-sm text-muted-foreground">Page {page} of {pageCount}</span>
+                <Button type="button" variant="outline" size="sm" disabled={page === pageCount} onClick={() => setPage((current) => current + 1)}>Next</Button>
+              </nav>}
             </div>
           )}
         </div>
