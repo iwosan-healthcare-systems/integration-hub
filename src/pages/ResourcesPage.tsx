@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { Seo } from "@/components/Seo";
 
-const libraryUrl = "https://iwosan.sharepoint.com/sites/IWOSAN-HEALTHCARE-SYSTEMS/SitePages/CollabHome.aspx";
+const libraryUrl = "https://iwosan.sharepoint.com/sites/IWOSAN-HEALTHCARE-SYSTEMS/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FIWOSAN%2DHEALTHCARE%2DSYSTEMS%2FShared%20Documents%2FSOP%20Folder&viewid=b4c4c2f5%2D433c%2D4c8c%2Dad1c%2Ddcbaa6b0357b";
 
 const pillars = [
   {
