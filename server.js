@@ -291,12 +291,119 @@ app.get('/uploads/:filename', async (req, res) => {
   }
 });
 
+app.get('/api/resource-files/:id', requireAuth, async (req, res) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (!Number.isInteger(id)) return res.status(400).end();
+  try {
+    const rows = await db('SELECT file_name, mime_type, data FROM resource_documents WHERE id = $1', [id]);
+    if (!rows[0]) return res.status(404).end();
+    res.setHeader('Content-Type', rows[0].mime_type);
+    const encodedFileName = encodeURIComponent(rows[0].file_name).replace(/'/g, '%27');
+    res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodedFileName}`);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    return res.send(rows[0].data);
+  } catch (err) {
+    console.error('Resource download error:', err);
+    return res.status(500).end();
+  }
+});
+
 // ── Routes ────────────────────────────────────────────────────────────────
 // All routes are prefixed with /api to match the frontend authService paths:
 //   https://api.iwosaninnovationhub.com/api/auth/login
 //   https://api.iwosaninnovationhub.com/api/auth/me  ... etc.
 
 const router = express.Router();
+
+const RESOURCE_FILE_TYPES = new Set([
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+]);
+const MAX_RESOURCE_FILE_BYTES = 15 * 1024 * 1024;
+const mapResourceDocument = (r) => ({
+  id: r.id, title: r.title, description: r.description, category: r.category,
+  fileName: r.file_name, mimeType: r.mime_type, fileSize: Number(r.file_size), sortOrder: r.sort_order,
+});
+
+router.get('/resource-documents', requireAuth, async (_req, res) => {
+  try {
+    const rows = await db('SELECT id, title, description, category, file_name, mime_type, file_size, sort_order FROM resource_documents ORDER BY sort_order, title');
+    return res.json({ documents: rows.map(mapResourceDocument) });
+  } catch (err) {
+    console.error('GET /resource-documents error:', err);
+    return res.status(500).json({ error: 'Could not load resources' });
+  }
+});
+
+router.post('/admin/cms/resource-documents', requireAuth, async (req, res) => {
+  if (!isCmsEditor(req.authUser)) return res.status(403).json({ error: 'Access required' });
+  const { title, description = '', category, fileData, sortOrder = 0 } = req.body ?? {};
+  if (!title?.trim() || !category?.trim() || !fileData) return res.status(400).json({ error: 'Title, category, and a document are required' });
+  const match = /^data:([^;]+);base64,([\s\S]+)$/.exec(fileData);
+  if (!match || !RESOURCE_FILE_TYPES.has(match[1])) return res.status(400).json({ error: 'Upload a PDF, Word, PowerPoint, or Excel document' });
+  const data = Buffer.from(match[2], 'base64');
+  if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be smaller than 15 MB' });
+  const fileName = String(req.body.fileName || 'document').replace(/[\\/\r\n\0]/g, '_').slice(0, 255);
+  try {
+    const rows = await db(
+      `INSERT INTO resource_documents (title, description, category, file_name, mime_type, file_size, data, sort_order)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id, title, description, category, file_name, mime_type, file_size, sort_order`,
+      [title.trim(), String(description).trim(), category.trim(), fileName, match[1], data.length, data, Number(sortOrder) || 0]
+    );
+    return res.status(201).json({ document: mapResourceDocument(rows[0]) });
+  } catch (err) {
+    console.error('POST /admin/cms/resource-documents error:', err);
+    return res.status(500).json({ error: 'Could not save resource' });
+  }
+});
+
+router.patch('/admin/cms/resource-documents/:id', requireAuth, async (req, res) => {
+  if (!isCmsEditor(req.authUser)) return res.status(403).json({ error: 'Access required' });
+  const id = Number.parseInt(req.params.id, 10);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid ID' });
+  const { title, description = '', category, fileData, sortOrder = 0 } = req.body ?? {};
+  if (!title?.trim() || !category?.trim()) return res.status(400).json({ error: 'Title and category are required' });
+  let fileFields = '';
+  const params = [title.trim(), String(description).trim(), category.trim(), Number(sortOrder) || 0];
+  if (fileData) {
+    const match = /^data:([^;]+);base64,([\s\S]+)$/.exec(fileData);
+    if (!match || !RESOURCE_FILE_TYPES.has(match[1])) return res.status(400).json({ error: 'Upload a PDF, Word, PowerPoint, or Excel document' });
+    const data = Buffer.from(match[2], 'base64');
+    if (!data.length || data.length > MAX_RESOURCE_FILE_BYTES) return res.status(400).json({ error: 'Document must be smaller than 15 MB' });
+    params.push(String(req.body.fileName || 'document').replace(/[\\/\r\n\0]/g, '_').slice(0, 255), match[1], data.length, data);
+    fileFields = ', file_name = $5, mime_type = $6, file_size = $7, data = $8';
+  }
+  params.push(id);
+  try {
+    const rows = await db(
+      `UPDATE resource_documents SET title = $1, description = $2, category = $3, sort_order = $4${fileFields}
+       WHERE id = $${params.length} RETURNING id, title, description, category, file_name, mime_type, file_size, sort_order`,
+      params
+    );
+    if (!rows[0]) return res.status(404).json({ error: 'Resource not found' });
+    return res.json({ document: mapResourceDocument(rows[0]) });
+  } catch (err) {
+    console.error('PATCH /admin/cms/resource-documents error:', err);
+    return res.status(500).json({ error: 'Could not update resource' });
+  }
+});
+
+router.delete('/admin/cms/resource-documents/:id', requireAuth, async (req, res) => {
+  if (!isCmsEditor(req.authUser)) return res.status(403).json({ error: 'Access required' });
+  try {
+    const rows = await db('DELETE FROM resource_documents WHERE id = $1 RETURNING id', [req.params.id]);
+    if (!rows[0]) return res.status(404).json({ error: 'Resource not found' });
+    return res.json({ success: true });
+  } catch (err) {
+    console.error('DELETE /admin/cms/resource-documents error:', err);
+    return res.status(500).json({ error: 'Could not delete resource' });
+  }
+});
 
 // POST /api/auth/login
 router.post('/auth/login', rateLimitLogin, async (req, res) => {

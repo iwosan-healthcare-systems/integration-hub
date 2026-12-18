@@ -20,6 +20,7 @@ const AboutPage            = lazy(() => import("./pages/AboutPage"));
 const SubsidiariesPage     = lazy(() => import("./pages/SubsidiariesPage"));
 const SubsidiaryDetailPage = lazy(() => import("./pages/SubsidiaryDetailPage"));
 const ResourcesPage        = lazy(() => import("./pages/ResourcesPage"));
+const ResourceDownloadsPage = lazy(() => import("./pages/ResourceDownloadsPage"));
 const NewsPage             = lazy(() => import("./pages/NewsPage"));
 const NewsArticlePage      = lazy(() => import("./pages/NewsArticlePage"));
 const LeadershipPage       = lazy(() => import("./pages/LeadershipPage"));
@@ -42,6 +43,7 @@ const FormsManagePage         = lazy(() => import("./pages/admin/cms/FormsManage
 const LearningPathsManagePage = lazy(() => import("./pages/admin/cms/LearningPathsManagePage"));
 const PictureLibraryManagePage = lazy(() => import("./pages/admin/cms/PictureLibraryManagePage"));
 const VideoLibraryManagePage  = lazy(() => import("./pages/admin/cms/VideoLibraryManagePage"));
+const ResourceDocumentsManagePage = lazy(() => import("./pages/admin/cms/ResourceDocumentsManagePage"));
 const CmsDashboard            = lazy(() => import("./pages/cms/CmsDashboard"));
 const NotFound                = lazy(() => import("./pages/NotFound"));
 
@@ -118,6 +120,7 @@ const App = () => (
                 <Route path="/admin/cms/learning-paths" element={<LearningPathsManagePage />} />
                 <Route path="/admin/cms/picture-library" element={<PictureLibraryManagePage />} />
                 <Route path="/admin/cms/videos" element={<VideoLibraryManagePage />} />
+                <Route path="/admin/cms/resources" element={<ResourceDocumentsManagePage />} />
               </Route>
 
               {/* CMS editor panel — users with canEditCms permission */}
@@ -136,6 +139,7 @@ const App = () => (
                 <Route path="/cms/learning-paths" element={<LearningPathsManagePage />} />
                 <Route path="/cms/picture-library" element={<PictureLibraryManagePage />} />
                 <Route path="/cms/videos" element={<VideoLibraryManagePage />} />
+                <Route path="/cms/resources" element={<ResourceDocumentsManagePage />} />
               </Route>
 
               {/* Hub — authenticated users */}
@@ -154,6 +158,7 @@ const App = () => (
                 <Route path="/news/:slug" element={<NewsArticlePage />} />
                 <Route path="/leadership" element={<LeadershipPage />} />
                 <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/resource-downloads" element={<ResourceDownloadsPage />} />
                 <Route path="/launchpad" element={<LaunchpadPage />} />
                 <Route path="/launchpad/your_idea" element={<LaunchpadFormPage />} />
                 <Route path="/launchpad/submit" element={<Navigate to="/launchpad/your_idea" replace />} />

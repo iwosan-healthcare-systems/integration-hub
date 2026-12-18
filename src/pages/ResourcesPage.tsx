@@ -1,4 +1,5 @@
 import { AnimateOnScroll } from "@/hooks/useScrollAnimation";
+import { Link } from "react-router-dom";
 import {
   Activity,
   Ambulance,
@@ -7,6 +8,7 @@ import {
   Droplet,
   Droplets,
   FlaskConical,
+  Files,
   Headset,
   HeartPulse,
   House,
@@ -113,6 +115,23 @@ const ResourcesPage = () => {
               organised by specialty and function, to maintain a unified view across teams.
             </p>
           </AnimateOnScroll>
+        </div>
+      </section>
+
+      {/* Separate resource downloads destination; the Standards Library below remains unchanged. */}
+      <section className="border-y border-border/50 bg-muted/20 px-6 py-10 sm:px-8 lg:px-16">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-xl border border-border/60 bg-background p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/10"><Files className="h-6 w-6 text-accent" /></div>
+            <div>
+              <p className="mb-1 font-sans text-xs font-medium uppercase tracking-[0.2em] text-accent">Shared across our entities</p>
+              <h2 className="mb-2 text-xl font-bold text-foreground sm:text-2xl">Brand guidelines, templates &amp; resources</h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Download approved brand guidance, ready-to-use templates, and other useful documents from our shared resource centre.</p>
+            </div>
+          </div>
+          <Link to="/resource-downloads" className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90">
+            Browse and download <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 

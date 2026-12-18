@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Newspaper, BookOpen, CalendarDays, GraduationCap, Images, Video, LogOut, PenSquare, Menu, X, ArrowLeft, FileQuestion } from 'lucide-react';
+import { Newspaper, BookOpen, CalendarDays, GraduationCap, Images, Video, LogOut, PenSquare, Menu, X, ArrowLeft, FileQuestion, Files } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ModeToggle } from '@/components/ModeToggle';
 import { InactivityTimer } from '@/components/InactivityTimer';
@@ -18,6 +18,7 @@ const cmsItems = [
   { to: '/cms/learning-paths', label: 'Learning Paths', icon: GraduationCap },
   { to: '/cms/picture-library', label: 'Picture Library', icon: Images },
   { to: '/cms/videos', label: 'Video Library', icon: Video },
+  { to: '/cms/resources', label: 'Shared Resources', icon: Files },
 ];
 
 function SidebarContent({

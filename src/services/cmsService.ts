@@ -124,6 +124,17 @@ export interface VideoAlbum {
   videos: Video[];
 }
 
+export interface ResourceDocument {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  sortOrder: number;
+}
+
 export type FormQuestionType = 'choice' | 'text' | 'rating' | 'date' | 'ranking' | 'likert' | 'nps' | 'section';
 
 export interface FormQuestion {
@@ -232,6 +243,51 @@ export async function submitForm(
 export async function getPictureLibrary(): Promise<{ pictures: PictureLibraryItem[] | null; error: string | null }> {
   const { data, error } = await apiFetch<{ pictures: PictureLibraryItem[] }>('/picture-library');
   return { pictures: data?.pictures ?? null, error };
+}
+
+export async function getResourceDocuments(): Promise<{ documents: ResourceDocument[] | null; error: string | null }> {
+  const { data, error } = await apiFetch<{ documents: ResourceDocument[] }>('/resource-documents');
+  return { documents: data?.documents ?? null, error };
+}
+
+export type ResourceDocumentInput = {
+  title: string; description: string; category: string; fileName?: string;
+  fileData?: string; sortOrder?: number;
+};
+
+export async function createResourceDocument(input: ResourceDocumentInput): Promise<{ document: ResourceDocument | null; error: string | null }> {
+  const { data, error } = await apiFetch<{ document: ResourceDocument }>('/admin/cms/resource-documents', {
+    method: 'POST', body: JSON.stringify(input),
+  });
+  return { document: data?.document ?? null, error };
+}
+
+export async function updateResourceDocument(id: number, input: ResourceDocumentInput): Promise<{ document: ResourceDocument | null; error: string | null }> {
+  const { data, error } = await apiFetch<{ document: ResourceDocument }>(`/admin/cms/resource-documents/${id}`, {
+    method: 'PATCH', body: JSON.stringify(input),
+  });
+  return { document: data?.document ?? null, error };
+}
+
+export async function deleteResourceDocument(id: number): Promise<{ error: string | null }> {
+  const { error } = await apiFetch(`/admin/cms/resource-documents/${id}`, { method: 'DELETE' });
+  return { error };
+}
+
+export async function downloadResourceDocument(id: number, fileName: string): Promise<{ error: string | null }> {
+  try {
+    const token = getStoredToken();
+    const res = await fetch(`${API_BASE}/api/resource-files/${id}`, {
+      credentials: 'include', headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) return { error: 'Could not download this resource.' };
+    const url = URL.createObjectURL(await res.blob());
+    const link = document.createElement('a');
+    link.href = url; link.download = fileName; link.click(); URL.revokeObjectURL(url);
+    return { error: null };
+  } catch {
+    return { error: 'Network error. Please try again.' };
+  }
 }
 
 // Standalone videos only (no album) — for the Video Library's ungrouped section

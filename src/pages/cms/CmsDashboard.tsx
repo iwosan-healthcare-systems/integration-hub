@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Newspaper, BookOpen, CalendarDays, GraduationCap, Images, Video, FileQuestion } from 'lucide-react';
+import { Newspaper, BookOpen, CalendarDays, GraduationCap, Images, Video, FileQuestion, Files } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const sections = [
@@ -51,6 +51,13 @@ const sections = [
     label: 'Video Library',
     description: 'Upload and manage training videos and recordings shown on the Video Library page.',
     color: 'text-cyan-600 bg-cyan-500/10',
+  },
+  {
+    to: '/cms/resources',
+    icon: Files,
+    label: 'Shared Resources',
+    description: 'Upload and manage brand guidelines, approved templates, and shared documents for all entities.',
+    color: 'text-amber-600 bg-amber-500/10',
   },
 ];
 
