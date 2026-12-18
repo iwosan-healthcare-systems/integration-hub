@@ -123,6 +123,9 @@ export async function loginWithAzure(
     return { user: data?.user ?? null, error };
   } catch (err) {
     if (err instanceof Error) {
+      if (err.message.startsWith('Microsoft sign-in is not configured')) {
+        return { user: null, error: err.message };
+      }
       if (err.message.includes('user_cancelled') || err.message.includes('access_denied')) {
         return { user: null, error: null };
       }

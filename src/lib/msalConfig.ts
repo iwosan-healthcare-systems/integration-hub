@@ -11,26 +11,37 @@ export interface AzureOrg {
   logo: string;
 }
 
+// Netlify's existing environment uses numbered org variables. Keep accepting
+// the descriptive names used by local .env files as well.
+const azureEnv = {
+  lagoonClientId: import.meta.env.VITE_AZURE_CLIENT_ID || import.meta.env.VITE_AZURE_ORG1_CLIENT_ID,
+  lagoonTenantId: import.meta.env.VITE_AZURE_TENANT_ID || import.meta.env.VITE_AZURE_ORG1_TENANT_ID,
+  euracareClientId: import.meta.env.VITE_AZURE_EURACARE_CLIENT_ID || import.meta.env.VITE_AZURE_ORG2_CLIENT_ID,
+  euracareTenantId: import.meta.env.VITE_AZURE_EURACARE_TENANT_ID || import.meta.env.VITE_AZURE_ORG2_TENANT_ID,
+  healthcareClientId: import.meta.env.VITE_AZURE_HEALTHCARE_CLIENT_ID || import.meta.env.VITE_AZURE_ORG3_CLIENT_ID,
+  healthcareTenantId: import.meta.env.VITE_AZURE_HEALTHCARE_TENANT_ID || import.meta.env.VITE_AZURE_ORG3_TENANT_ID,
+};
+
 export const AZURE_ORGS: AzureOrg[] = [
   {
     id: 'iwosan-lagoon',
     name: 'Lagoon Hospitals',
-    clientId: import.meta.env.VITE_AZURE_CLIENT_ID as string,
-    tenantId: import.meta.env.VITE_AZURE_TENANT_ID as string,
+    clientId: azureEnv.lagoonClientId as string,
+    tenantId: azureEnv.lagoonTenantId as string,
     logo: lagoonLogo,
   },
   {
     id: 'iwosan-healthcare',
     name: 'Iwosan Healthcare',
-    clientId: import.meta.env.VITE_AZURE_HEALTHCARE_CLIENT_ID as string,
-    tenantId: import.meta.env.VITE_AZURE_HEALTHCARE_TENANT_ID as string,
+    clientId: azureEnv.healthcareClientId as string,
+    tenantId: azureEnv.healthcareTenantId as string,
     logo: healthcareIcon,
   },
   {
     id: 'euracare',
     name: 'Euracare',
-    clientId: import.meta.env.VITE_AZURE_EURACARE_CLIENT_ID as string,
-    tenantId: import.meta.env.VITE_AZURE_EURACARE_TENANT_ID as string,
+    clientId: azureEnv.euracareClientId as string,
+    tenantId: azureEnv.euracareTenantId as string,
     logo: euracareIcon,
   },
 ];
@@ -40,6 +51,9 @@ const _instances = new Map<string, { instance: PublicClientApplication; ready: b
 export async function getMsalInstance(orgId: string): Promise<PublicClientApplication> {
   const org = AZURE_ORGS.find((o) => o.id === orgId);
   if (!org) throw new Error(`Unknown Azure org: ${orgId}`);
+  if (!org.clientId || !org.tenantId) {
+    throw new Error(`Microsoft sign-in is not configured for ${org.name}.`);
+  }
 
   if (!_instances.has(orgId)) {
     const config: Configuration = {
