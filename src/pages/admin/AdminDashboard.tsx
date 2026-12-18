@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Users, UserCheck, UserX, Shield, ArrowRight, RefreshCw, Clock3,
-  Newspaper, GraduationCap, Route, Video, Image as ImageIcon, CalendarClock,
+  Newspaper, GraduationCap, Route, Video, Image as ImageIcon, CalendarClock, Files,
 } from 'lucide-react';
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis,
@@ -273,6 +273,19 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
       </section>
+
+      <Link to="/admin/cms/resources" className="group block">
+        <Card className="border-border/60 transition-colors group-hover:border-accent/50">
+          <CardContent className="flex items-center gap-4 p-5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600"><Files className="h-5 w-5" /></div>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-foreground">Shared Resources</p>
+              <p className="text-sm text-muted-foreground">Upload and manage brand guidelines, approved templates, and shared documents.</p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+          </CardContent>
+        </Card>
+      </Link>
 
       {/* ── CMS analytics ──────────────────────────────────────────────── */}
       <section className="space-y-4">
